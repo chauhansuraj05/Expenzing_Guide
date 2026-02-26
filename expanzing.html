@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expenzing Trainee Engineer — Complete Roadmap</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        line-height: 1.6;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          #1e3a5f 0%,
+          #0f2340 50%,
+          #1a1a2e 100%
+        );
+        padding: 50px 40px 40px;
+        text-align: center;
+        border-bottom: 3px solid #3b82f6;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 30% 50%,
+            rgba(59, 130, 246, 0.12) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at 70% 50%,
+            rgba(139, 92, 246, 0.08) 0%,
+            transparent 60%
+          );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 8px;
+      }
+      .hero h1 span {
+        color: #3b82f6;
+      }
+      .hero .subtitle {
+        font-size: 1.05rem;
+        color: #94a3b8;
+        margin-bottom: 20px;
+      }
+      .badges {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .badge {
+        background: rgba(59, 130, 246, 0.15);
+        border: 1px solid rgba(59, 130, 246, 0.4);
+        color: #93c5fd;
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      /* ── LAYOUT ── */
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 24px;
+      }
+
+      /* ── COMPANY BRIEF ── */
+      .company-card {
+        background: linear-gradient(135deg, #1e293b, #0f1f35);
+        border: 1px solid #334155;
+        border-left: 4px solid #3b82f6;
+        border-radius: 12px;
+        padding: 28px 32px;
+        margin-bottom: 40px;
+      }
+      .company-card h2 {
+        color: #60a5fa;
+        font-size: 1.2rem;
+        margin-bottom: 14px;
+      }
+      .company-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .company-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .company-item .icon {
+        font-size: 1.3rem;
+        margin-top: 2px;
+      }
+      .company-item strong {
+        color: #e2e8f0;
+        display: block;
+        font-size: 0.88rem;
+      }
+      .company-item span {
+        color: #94a3b8;
+        font-size: 0.84rem;
+      }
+
+      /* ── SECTION HEADER ── */
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+        margin-top: 40px;
+      }
+      .section-header .num {
+        background: #3b82f6;
+        color: #fff;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 0.9rem;
+        flex-shrink: 0;
+      }
+      .section-header h2 {
+        font-size: 1.25rem;
+        color: #f1f5f9;
+      }
+      .section-header p {
+        font-size: 0.85rem;
+        color: #64748b;
+      }
+
+      /* ── PHASE CARDS ── */
+      .phase {
+        border-radius: 14px;
+        border: 1px solid #1e293b;
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+      .phase-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 20px;
+        cursor: pointer;
+      }
+      .phase-1 .phase-header {
+        background: linear-gradient(90deg, #1a2e1a, #1e293b);
+        border-bottom: 1px solid #166534;
+      }
+      .phase-2 .phase-header {
+        background: linear-gradient(90deg, #1a2540, #1e293b);
+        border-bottom: 1px solid #1d4ed8;
+      }
+      .phase-3 .phase-header {
+        background: linear-gradient(90deg, #2a1a2e, #1e293b);
+        border-bottom: 1px solid #7c3aed;
+      }
+      .phase-4 .phase-header {
+        background: linear-gradient(90deg, #2a1f10, #1e293b);
+        border-bottom: 1px solid #d97706;
+      }
+      .phase-5 .phase-header {
+        background: linear-gradient(90deg, #1a2a2a, #1e293b);
+        border-bottom: 1px solid #0d9488;
+      }
+
+      .phase-dot {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+      }
+      .phase-1 .phase-dot {
+        background: rgba(22, 163, 74, 0.2);
+      }
+      .phase-2 .phase-dot {
+        background: rgba(37, 99, 235, 0.2);
+      }
+      .phase-3 .phase-dot {
+        background: rgba(124, 58, 237, 0.2);
+      }
+      .phase-4 .phase-dot {
+        background: rgba(217, 119, 6, 0.2);
+      }
+      .phase-5 .phase-dot {
+        background: rgba(13, 148, 136, 0.2);
+      }
+
+      .phase-title {
+        flex: 1;
+      }
+      .phase-title h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #f1f5f9;
+      }
+      .phase-title .timeline {
+        font-size: 0.8rem;
+        color: #64748b;
+        margin-top: 2px;
+      }
+      .phase-tag {
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+      .phase-1 .phase-tag {
+        background: rgba(22, 163, 74, 0.2);
+        color: #4ade80;
+      }
+      .phase-2 .phase-tag {
+        background: rgba(37, 99, 235, 0.2);
+        color: #60a5fa;
+      }
+      .phase-3 .phase-tag {
+        background: rgba(124, 58, 237, 0.2);
+        color: #c4b5fd;
+      }
+      .phase-4 .phase-tag {
+        background: rgba(217, 119, 6, 0.2);
+        color: #fcd34d;
+      }
+      .phase-5 .phase-tag {
+        background: rgba(13, 148, 136, 0.2);
+        color: #5eead4;
+      }
+
+      .phase-body {
+        padding: 20px 24px;
+        background: #0f172a;
+      }
+
+      /* ── SKILL GROUPS ── */
+      .skill-group {
+        margin-bottom: 20px;
+      }
+      .skill-group-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #64748b;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .skill-group-title::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #1e293b;
+      }
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .skill {
+        padding: 5px 13px;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        border: 1px solid;
+      }
+      .skill-core {
+        background: rgba(59, 130, 246, 0.12);
+        color: #93c5fd;
+        border-color: rgba(59, 130, 246, 0.3);
+      }
+      .skill-java {
+        background: rgba(249, 115, 22, 0.12);
+        color: #fdba74;
+        border-color: rgba(249, 115, 22, 0.3);
+      }
+      .skill-db {
+        background: rgba(16, 185, 129, 0.12);
+        color: #6ee7b7;
+        border-color: rgba(16, 185, 129, 0.3);
+      }
+      .skill-soft {
+        background: rgba(236, 72, 153, 0.12);
+        color: #f9a8d4;
+        border-color: rgba(236, 72, 153, 0.3);
+      }
+      .skill-tool {
+        background: rgba(234, 179, 8, 0.12);
+        color: #fde047;
+        border-color: rgba(234, 179, 8, 0.3);
+      }
+      .skill-domain {
+        background: rgba(139, 92, 246, 0.12);
+        color: #c4b5fd;
+        border-color: rgba(139, 92, 246, 0.3);
+      }
+      .skill-bonus {
+        background: rgba(20, 184, 166, 0.12);
+        color: #5eead4;
+        border-color: rgba(20, 184, 166, 0.3);
+      }
+
+      /* ── TASK LIST ── */
+      .tasks {
+        list-style: none;
+      }
+      .tasks li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 7px 0;
+        border-bottom: 1px solid #1e293b;
+        font-size: 0.88rem;
+        color: #cbd5e1;
+      }
+      .tasks li:last-child {
+        border-bottom: none;
+      }
+      .tasks li .check {
+        color: #3b82f6;
+        font-size: 0.9rem;
+        margin-top: 2px;
+      }
+      .tasks li strong {
+        color: #e2e8f0;
+      }
+
+      /* ── INTERVIEW PREP ── */
+      .interview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .interview-card {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 18px;
+      }
+      .interview-card h4 {
+        color: #60a5fa;
+        font-size: 0.92rem;
+        margin-bottom: 10px;
+      }
+      .interview-card ul {
+        list-style: none;
+      }
+      .interview-card ul li {
+        padding: 5px 0;
+        font-size: 0.83rem;
+        color: #94a3b8;
+        border-bottom: 1px solid #0f172a;
+        display: flex;
+        gap: 8px;
+      }
+      .interview-card ul li:last-child {
+        border-bottom: none;
+      }
+
+      /* ── PROJECTS ── */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      .project-card {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-top: 3px solid;
+        border-radius: 10px;
+        padding: 18px;
+      }
+      .proj-1 {
+        border-top-color: #22c55e;
+      }
+      .proj-2 {
+        border-top-color: #3b82f6;
+      }
+      .proj-3 {
+        border-top-color: #a855f7;
+      }
+      .proj-4 {
+        border-top-color: #f97316;
+      }
+      .project-card h4 {
+        color: #f1f5f9;
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+      }
+      .project-card p {
+        color: #64748b;
+        font-size: 0.82rem;
+        margin-bottom: 10px;
+      }
+      .project-card .tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .project-card .tech span {
+        background: #0f172a;
+        color: #94a3b8;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+      }
+
+      /* ── APPLY SECTION ── */
+      .apply-card {
+        background: linear-gradient(135deg, #1e3a5f, #0f1f35);
+        border: 1px solid #334155;
+        border-radius: 14px;
+        padding: 32px;
+        margin-top: 40px;
+        text-align: center;
+      }
+      .apply-card h2 {
+        color: #f1f5f9;
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+      }
+      .apply-card p {
+        color: #94a3b8;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+      }
+      .apply-steps {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .apply-step {
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 10px;
+        padding: 14px 20px;
+        text-align: center;
+        min-width: 140px;
+      }
+      .apply-step .step-num {
+        font-size: 1.6rem;
+        margin-bottom: 4px;
+      }
+      .apply-step p {
+        color: #93c5fd;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin: 0;
+      }
+
+      /* ── SALARY ── */
+      .salary-bar {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 18px 22px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .salary-bar .role {
+        font-size: 0.9rem;
+        color: #e2e8f0;
+        font-weight: 600;
+      }
+      .salary-bar .amt {
+        font-size: 1rem;
+        color: #4ade80;
+        font-weight: 700;
+      }
+      .salary-bar .note {
+        font-size: 0.78rem;
+        color: #64748b;
+      }
+
+      /* ── FOOTER ── */
+      .footer {
+        text-align: center;
+        padding: 30px;
+        color: #475569;
+        font-size: 0.82rem;
+        border-top: 1px solid #1e293b;
+        margin-top: 40px;
+      }
+
+      /* progress bar */
+      .progress-wrap {
+        margin-top: 10px;
+      }
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        color: #64748b;
+        margin-bottom: 4px;
+      }
+      .progress-bar {
+        height: 6px;
+        background: #1e293b;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 4px;
+      }
+
+      @media (max-width: 600px) {
+        .hero h1 {
+          font-size: 1.7rem;
+        }
+        .apply-steps {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-content">
+        <h1>🏥 Get Hired at <span>Expenzing</span></h1>
+        <h1
+          style="
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #93c5fd;
+            margin-top: 4px;
+          "
+        >
+          Trainee / Graduate Engineer Roadmap
+        </h1>
+        <p class="subtitle">
+          India's #1 Spend Management SaaS — Gartner recognized 3 years in a row
+          • Mumbai HQ
+        </p>
+        <div class="badges">
+          <span class="badge">📍 Mumbai, India</span>
+          <span class="badge">☕ Java Stack</span>
+          <span class="badge">🌐 SaaS / FinTech</span>
+          <span class="badge">⭐ 4.5/5 Glassdoor</span>
+          <span class="badge">🎯 15+ Years Domain</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- COMPANY BRIEF -->
+      <div class="company-card">
+        <h2>🏢 Know Your Target Company — Expenzing</h2>
+        <div class="company-grid">
+          <div class="company-item">
+            <span class="icon">💡</span>
+            <div>
+              <strong>What they build</strong
+              ><span
+                >Enterprise SaaS: Accounts Payable Automation, Procurement,
+                Travel & Expense, Vendor Management</span
+              >
+            </div>
+          </div>
+          <div class="company-item">
+            <span class="icon">🏦</span>
+            <div>
+              <strong>Clients</strong
+              ><span
+                >TATA Group, Bajaj Allianz, Bharti AXA, Nikon, Danaher — Fortune
+                500 level companies</span
+              >
+            </div>
+          </div>
+          <div class="company-item">
+            <span class="icon">☕</span>
+            <div>
+              <strong>Tech Stack</strong
+              ><span
+                >Java, Spring Boot, Hibernate, React.js, SQL, REST APIs, SaaS
+                cloud architecture</span
+              >
+            </div>
+          </div>
+          <div class="company-item">
+            <span class="icon">🎯</span>
+            <div>
+              <strong>Your Role</strong
+              ><span
+                >Build features for AP Automation, write backend Java code, work
+                on client implementations, test modules</span
+              >
+            </div>
+          </div>
+          <div class="company-item">
+            <span class="icon">💰</span>
+            <div>
+              <strong>Trainee Salary</strong
+              ><span
+                >~₹2.1L–₹2.3L/yr (fresher) → grows to ₹4–5L+ as Software
+                Engineer</span
+              >
+            </div>
+          </div>
+          <div class="company-item">
+            <span class="icon">📈</span>
+            <div>
+              <strong>Growth Path</strong
+              ><span
+                >Trainee → Software Engineer → Senior SE → Tech Lead →
+                Engineering Manager</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 1 -->
+      <div class="section-header">
+        <div class="num">1</div>
+        <div>
+          <h2>Your 6-Month Preparation Roadmap</h2>
+          <p>Follow this phase by phase — do not skip any phase</p>
+        </div>
+      </div>
+
+      <div class="phase phase-1">
+        <div class="phase-header">
+          <div class="phase-dot">🌱</div>
+          <div class="phase-title">
+            <h3>Phase 1 — Java Foundations (Core OOP)</h3>
+            <div class="timeline">Month 1 — 4 to 6 weeks</div>
+          </div>
+          <span class="phase-tag">START HERE</span>
+        </div>
+        <div class="phase-body">
+          <div class="skill-group">
+            <div class="skill-group-title">Core Java Topics to Master</div>
+            <div class="skills">
+              <span class="skill skill-java">OOP — Encapsulation</span>
+              <span class="skill skill-java">OOP — Inheritance</span>
+              <span class="skill skill-java">OOP — Polymorphism</span>
+              <span class="skill skill-java">OOP — Abstraction</span>
+              <span class="skill skill-java"
+                >Interfaces & Abstract Classes</span
+              >
+              <span class="skill skill-java">Static & Final keywords</span>
+              <span class="skill skill-java">Constructors</span>
+              <span class="skill skill-java">String & StringBuilder</span>
+              <span class="skill skill-java">Exception Handling</span>
+              <span class="skill skill-java">Arrays & Loops</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">
+              Your Project Evidence (You Already Have This!)
+            </div>
+            <div class="skills">
+              <span class="skill skill-java"
+                >✅ Bank Management System (Beginner)</span
+              >
+              <span class="skill skill-java"
+                >✅ Student Management System (Beginner)</span
+              >
+              <span class="skill skill-java"
+                >✅ Library Management System (Beginner)</span
+              >
+              <span class="skill skill-java"
+                >✅ Hospital Management System (Beginner)</span
+              >
+            </div>
+          </div>
+          <ul class="tasks" style="margin-top: 14px">
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Week 1–2:</strong> Revise all 4 Beginner projects —
+                make sure you can explain every line of code in an
+                interview</span
+              >
+            </li>
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Week 3:</strong> Practice writing OOP code from scratch
+                without looking at notes (30 min daily)</span
+              >
+            </li>
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Week 4:</strong> Solve 20 easy LeetCode problems in
+                Java — focus on loops, arrays, strings</span
+              >
+            </li>
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Goal:</strong> Be able to explain Encapsulation,
+                Inheritance, Polymorphism with real examples from YOUR
+                projects</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="phase phase-2">
+        <div class="phase-header">
+          <div class="phase-dot">📚</div>
+          <div class="phase-title">
+            <h3>Phase 2 — Java Intermediate + Collections Framework</h3>
+            <div class="timeline">Month 2 — 4 to 5 weeks</div>
+          </div>
+          <span class="phase-tag">CRITICAL</span>
+        </div>
+        <div class="phase-body">
+          <div class="skill-group">
+            <div class="skill-group-title">
+              Collections Framework — Must Know All
+            </div>
+            <div class="skills">
+              <span class="skill skill-core">ArrayList vs LinkedList</span>
+              <span class="skill skill-core"
+                >HashMap vs LinkedHashMap vs TreeMap</span
+              >
+              <span class="skill skill-core"
+                >HashSet vs TreeSet vs LinkedHashSet</span
+              >
+              <span class="skill skill-core">PriorityQueue</span>
+              <span class="skill skill-core">Deque / ArrayDeque as Stack</span>
+              <span class="skill skill-core">LinkedList as Queue</span>
+              <span class="skill skill-core">EnumMap</span>
+              <span class="skill skill-core">Comparator vs Comparable</span>
+              <span class="skill skill-core">Collections utility class</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">Java 8+ Features</div>
+            <div class="skills">
+              <span class="skill skill-java">Lambda Expressions</span>
+              <span class="skill skill-java"
+                >Stream API (filter, map, reduce)</span
+              >
+              <span class="skill skill-java">Functional Interfaces</span>
+              <span class="skill skill-java">Optional class</span>
+              <span class="skill skill-java">Method References</span>
+              <span class="skill skill-java">Generics</span>
+              <span class="skill skill-java">forEach, groupingBy</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">Your Project Evidence</div>
+            <div class="skills">
+              <span class="skill skill-java"
+                >✅ All 4 Intermediate Projects (8+ collection types each)</span
+              >
+              <span class="skill skill-java"
+                >✅ All 4 Advanced Projects (Generics, Functional,
+                Repository)</span
+              >
+            </div>
+          </div>
+          <ul class="tasks" style="margin-top: 14px">
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Week 1–2:</strong> Deep-study Intermediate HMS & LMS —
+                understand WHY each collection was chosen</span
+              >
+            </li>
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Week 3:</strong> Practice Stream API — write 15
+                different stream operations on a list of data</span
+              >
+            </li>
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Week 4:</strong> Be ready to answer "When would you use
+                HashMap vs TreeMap?" type questions</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="phase phase-3">
+        <div class="phase-header">
+          <div class="phase-dot">🔥</div>
+          <div class="phase-title">
+            <h3>Phase 3 — Advanced Java + Design Patterns</h3>
+            <div class="timeline">Month 3 — 4 weeks</div>
+          </div>
+          <span class="phase-tag">ADVANCED</span>
+        </div>
+        <div class="phase-body">
+          <div class="skill-group">
+            <div class="skill-group-title">
+              Design Patterns — Expenzing Uses These in Production
+            </div>
+            <div class="skills">
+              <span class="skill skill-bonus">Repository Pattern</span>
+              <span class="skill skill-bonus">Observer Pattern</span>
+              <span class="skill skill-bonus">Strategy Pattern</span>
+              <span class="skill skill-bonus">Singleton Pattern</span>
+              <span class="skill skill-bonus">Factory Pattern</span>
+              <span class="skill skill-bonus">Builder Pattern</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">More Java Concepts</div>
+            <div class="skills">
+              <span class="skill skill-java">Multithreading basics</span>
+              <span class="skill skill-java">Synchronized keyword</span>
+              <span class="skill skill-java">Thread lifecycle</span>
+              <span class="skill skill-java">equals() & hashCode()</span>
+              <span class="skill skill-java">Cloneable interface</span>
+              <span class="skill skill-java">Serialization basics</span>
+              <span class="skill skill-java">SOLID Principles</span>
+              <span class="skill skill-java">DRY / KISS principles</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">Your Project Evidence</div>
+            <div class="skills">
+              <span class="skill skill-java"
+                >✅ HMS Advanced — Repository + Observer + Strategy
+                Patterns</span
+              >
+              <span class="skill skill-java"
+                >✅ Bank Advanced — Same patterns, financial domain</span
+              >
+              <span class="skill skill-java"
+                >✅ LMS Advanced — Generic Repository&lt;T,ID&gt;</span
+              >
+            </div>
+          </div>
+          <ul class="tasks" style="margin-top: 14px">
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Week 1:</strong> Study all 4 Advanced projects — trace
+                how Repository Pattern separates data from business logic</span
+              >
+            </li>
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Week 2:</strong> Learn basic multithreading — create
+                and run threads, understand race conditions</span
+              >
+            </li>
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Week 3–4:</strong> Read about SOLID principles and
+                connect each principle to code you already wrote</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PHASE 4 -->
+      <div class="phase phase-4">
+        <div class="phase-header">
+          <div class="phase-dot">🗄️</div>
+          <div class="phase-title">
+            <h3>Phase 4 — Database + Spring Boot Basics</h3>
+            <div class="timeline">Month 4 — 4 weeks</div>
+          </div>
+          <span class="phase-tag">JOB READY</span>
+        </div>
+        <div class="phase-body">
+          <div class="skill-group">
+            <div class="skill-group-title">
+              SQL / Database — Expenzing is Data Heavy (Invoices, Payments,
+              Budgets)
+            </div>
+            <div class="skills">
+              <span class="skill skill-db">SELECT, WHERE, GROUP BY</span>
+              <span class="skill skill-db">JOINS (INNER, LEFT, RIGHT)</span>
+              <span class="skill skill-db">Subqueries</span>
+              <span class="skill skill-db">Aggregate Functions</span>
+              <span class="skill skill-db">Indexes & performance</span>
+              <span class="skill skill-db">Normalization (1NF,2NF,3NF)</span>
+              <span class="skill skill-db">Stored Procedures basics</span>
+              <span class="skill skill-db">Transactions & ACID</span>
+              <span class="skill skill-db">MySQL / PostgreSQL</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">
+              Spring Boot — Expenzing's Core Backend Framework
+            </div>
+            <div class="skills">
+              <span class="skill skill-bonus"
+                >Spring Boot basics (@SpringBootApplication)</span
+              >
+              <span class="skill skill-bonus"
+                >REST APIs (@GetMapping, @PostMapping)</span
+              >
+              <span class="skill skill-bonus"
+                >@Autowired / Dependency Injection</span
+              >
+              <span class="skill skill-bonus"
+                >Spring MVC structure (Controller, Service, Repository)</span
+              >
+              <span class="skill skill-bonus">Hibernate / JPA basics</span>
+              <span class="skill skill-bonus">@Entity, @Table, @Column</span>
+              <span class="skill skill-bonus"
+                >application.properties config</span
+              >
+            </div>
+          </div>
+          <ul class="tasks" style="margin-top: 14px">
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Week 1–2:</strong> Practice 30 SQL queries on
+                HackerRank SQL section — aim for medium level</span
+              >
+            </li>
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Week 3:</strong> Build a simple Spring Boot REST API —
+                Student CRUD with MySQL database</span
+              >
+            </li>
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Week 4:</strong> Connect Spring Boot to MySQL using
+                Hibernate/JPA — save data to a real database</span
+              >
+            </li>
+            <li>
+              <span class="check">▶</span
+              ><span
+                ><strong>Bonus:</strong> Expenzing uses Java + Spring Boot + SQL
+                — knowing this stack is a major advantage in your
+                interview</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PHASE 5 -->
+      <div class="phase phase-5">
+        <div class="phase-header">
+          <div class="phase-dot">🎯</div>
+          <div class="phase-title">
+            <h3>Phase 5 — Interview Prep + Domain Knowledge</h3>
+            <div class="timeline">Month 5–6 — Apply &amp; Interview</div>
+          </div>
+          <span class="phase-tag">FINAL PUSH</span>
+        </div>
+        <div class="phase-body">
+          <div class="skill-group">
+            <div class="skill-group-title">
+              Tools & Git — Must Know Before Interview
+            </div>
+            <div class="skills">
+              <span class="skill skill-tool"
+                >Git — clone, commit, push, pull</span
+              >
+              <span class="skill skill-tool">Git branches & merge</span>
+              <span class="skill skill-tool">GitHub / Bitbucket</span>
+              <span class="skill skill-tool">IntelliJ IDEA / Eclipse</span>
+              <span class="skill skill-tool">Maven / Gradle basics</span>
+              <span class="skill skill-tool">Postman (API testing)</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">
+              Expenzing Domain Knowledge — Study This Before Interview
+            </div>
+            <div class="skills">
+              <span class="skill skill-domain">What is Accounts Payable?</span>
+              <span class="skill skill-domain">What is Procurement / P2P?</span>
+              <span class="skill skill-domain">What is ERP software?</span>
+              <span class="skill skill-domain">What is SaaS?</span>
+              <span class="skill skill-domain">What is GST compliance?</span>
+              <span class="skill skill-domain"
+                >What is Invoice Automation?</span
+              >
+              <span class="skill skill-domain">What is Source-to-Pay?</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">
+              Soft Skills — Expenzing Values These
+            </div>
+            <div class="skills">
+              <span class="skill skill-soft">Clear English communication</span>
+              <span class="skill skill-soft">Explaining code confidently</span>
+              <span class="skill skill-soft">Team collaboration</span>
+              <span class="skill skill-soft">Client-focused mindset</span>
+              <span class="skill skill-soft">Process-driven thinking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERVIEW PREP -->
+      <div class="section-header">
+        <div class="num">2</div>
+        <div>
+          <h2>Interview Preparation — Expected Questions</h2>
+          <p>
+            Based on Expenzing Glassdoor reviews and similar company patterns
+          </p>
+        </div>
+      </div>
+
+      <div class="interview-grid">
+        <div class="interview-card">
+          <h4>☕ Java / OOP Questions</h4>
+          <ul>
+            <li>
+              💬 What is the difference between Abstraction and Encapsulation?
+            </li>
+            <li>💬 Explain Polymorphism with an example</li>
+            <li>💬 Interface vs Abstract Class — when to use which?</li>
+            <li>💬 What is method overloading vs overriding?</li>
+            <li>💬 What is the use of the final keyword?</li>
+            <li>💬 What are checked vs unchecked exceptions?</li>
+            <li>💬 Explain Java memory (Stack vs Heap)</li>
+            <li>💬 What is a static method? When to use it?</li>
+          </ul>
+        </div>
+
+        <div class="interview-card">
+          <h4>📦 Collections Questions</h4>
+          <ul>
+            <li>💬 Difference between HashMap and TreeMap?</li>
+            <li>💬 When would you use LinkedHashMap?</li>
+            <li>💬 How does HashMap handle collisions?</li>
+            <li>💬 ArrayList vs LinkedList — which is faster?</li>
+            <li>💬 What is Comparable vs Comparator?</li>
+            <li>💬 How does PriorityQueue work?</li>
+            <li>💬 What is the difference between Set and List?</li>
+            <li>💬 Explain Stream API filter and groupBy</li>
+          </ul>
+        </div>
+
+        <div class="interview-card">
+          <h4>🗄️ SQL / Database Questions</h4>
+          <ul>
+            <li>💬 Write a query to find the 2nd highest salary</li>
+            <li>💬 Difference between INNER JOIN and LEFT JOIN?</li>
+            <li>💬 What are indexes? Why are they useful?</li>
+            <li>💬 What is normalization? 1NF, 2NF, 3NF?</li>
+            <li>💬 What is a primary key vs foreign key?</li>
+            <li>💬 What is a transaction? What is ACID?</li>
+            <li>💬 Write a GROUP BY query with HAVING clause</li>
+            <li>💬 What is the difference between DELETE and TRUNCATE?</li>
+          </ul>
+        </div>
+
+        <div class="interview-card">
+          <h4>🏗️ Design Pattern / Architecture Questions</h4>
+          <ul>
+            <li>💬 What is the Repository Pattern?</li>
+            <li>💬 Explain Observer Pattern with a real example</li>
+            <li>💬 What is Singleton Pattern? Where is it used?</li>
+            <li>💬 What is the Strategy Pattern?</li>
+            <li>💬 What are SOLID principles? Give an example of each</li>
+            <li>💬 What is Dependency Injection?</li>
+            <li>💬 What is MVC architecture?</li>
+            <li>💬 What is a REST API? Difference between GET and POST?</li>
+          </ul>
+        </div>
+
+        <div class="interview-card">
+          <h4>📁 Project Questions — Your Strongest Weapon</h4>
+          <ul>
+            <li>💬 Walk me through your Hospital Management System</li>
+            <li>💬 Why did you choose HashMap here instead of ArrayList?</li>
+            <li>💬 How does your Observer Pattern work in HMS?</li>
+            <li>💬 What would you improve in your project?</li>
+            <li>💬 What was the hardest problem you solved in your project?</li>
+            <li>💬 How does the Repository Pattern separate concerns?</li>
+            <li>💬 Why did you use EnumMap instead of HashMap?</li>
+            <li>💬 How does Strategy Pattern help in billing?</li>
+          </ul>
+        </div>
+
+        <div class="interview-card">
+          <h4>🏢 HR / Company Questions</h4>
+          <ul>
+            <li>💬 Why do you want to join Expenzing?</li>
+            <li>💬 What do you know about spend management?</li>
+            <li>💬 Where do you see yourself in 3 years?</li>
+            <li>💬 Are you comfortable with client-facing work?</li>
+            <li>💬 How do you handle a bug you can't solve?</li>
+            <li>💬 Tell me about your best project</li>
+            <li>💬 Are you comfortable relocating to Mumbai?</li>
+            <li>💬 How do you keep learning new technologies?</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="section-header">
+        <div class="num">3</div>
+        <div>
+          <h2>Your CV Projects — 9 Ready-to-Show Projects</h2>
+          <p>
+            You have already built all of these — use them in your resume and
+            interviews
+          </p>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card proj-1">
+          <h4>🏦 Bank Management System (3 levels)</h4>
+          <p>
+            Complete banking system with accounts, transactions, interest
+            calculation
+          </p>
+          <div class="tech">
+            <span>OOP</span><span>Collections</span><span>Generics</span
+            ><span>Functional</span><span>Repository Pattern</span>
+          </div>
+        </div>
+        <div class="project-card proj-2">
+          <h4>🎓 Student Management System (3 levels)</h4>
+          <p>Academic system with enrollment, CGPA, attendance tracking</p>
+          <div class="tech">
+            <span>Inheritance</span><span>EnumMap</span><span>Stream API</span
+            ><span>Optional</span><span>Observer</span>
+          </div>
+        </div>
+        <div class="project-card proj-3">
+          <h4>📚 Library Management System (3 levels)</h4>
+          <p>Multi-type library with books, magazines, reservations, fines</p>
+          <div class="tech">
+            <span>Abstract Classes</span><span>TreeMap</span
+            ><span>PriorityQueue</span><span>Strategy</span
+            ><span>Predicate</span>
+          </div>
+        </div>
+        <div class="project-card proj-4">
+          <h4>🏥 Hospital Management System (3 levels)</h4>
+          <p>
+            Patient/doctor management with billing strategy and alert
+            notifications
+          </p>
+          <div class="tech">
+            <span>Observer Pattern</span><span>Strategy Pattern</span
+            ><span>BloodGroup Enum</span><span>Generic Repository</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SALARY EXPECTATIONS -->
+      <div class="section-header">
+        <div class="num">4</div>
+        <div>
+          <h2>Salary Expectations at Expenzing</h2>
+          <p>Based on Glassdoor data — negotiate confidently</p>
+        </div>
+      </div>
+
+      <div class="salary-bar">
+        <div>
+          <div class="role">Graduate Engineer Trainee (Fresher)</div>
+          <div class="note">0 experience, just joined</div>
+        </div>
+        <div class="amt">₹2.1L – ₹2.3L / year</div>
+      </div>
+      <div class="salary-bar">
+        <div>
+          <div class="role">Software Engineer (After 1–2 years)</div>
+          <div class="note">Post-training, with skills</div>
+        </div>
+        <div class="amt">₹4L – ₹6L / year</div>
+      </div>
+      <div class="salary-bar">
+        <div>
+          <div class="role">Senior Software Engineer (3–5 years)</div>
+          <div class="note">Tech lead potential</div>
+        </div>
+        <div class="amt">₹7L – ₹12L / year</div>
+      </div>
+      <div
+        style="
+          background: #1e293b;
+          border-radius: 8px;
+          padding: 12px 16px;
+          margin-top: 8px;
+          font-size: 0.83rem;
+          color: #64748b;
+        "
+      >
+        💡 Expenzing is a small-to-mid sized company (Mumbai HQ). The real value
+        is
+        <strong style="color: #93c5fd"
+          >domain expertise in FinTech + Enterprise SaaS</strong
+        >
+        which opens doors to bigger companies later (TCS, Infosys, Juspay,
+        Razorpay etc.)
+      </div>
+
+      <!-- HOW TO APPLY -->
+      <div class="apply-card">
+        <h2>📨 How to Apply at Expenzing</h2>
+        <p>Follow these steps in order — don't just send one email and wait</p>
+        <div class="apply-steps">
+          <div class="apply-step">
+            <div class="step-num">1️⃣</div>
+            <p>Go to expenzing.com/careers and check current openings</p>
+          </div>
+          <div class="apply-step">
+            <div class="step-num">2️⃣</div>
+            <p>
+              Apply on LinkedIn — search "Expenzing Graduate Engineer Trainee"
+            </p>
+          </div>
+          <div class="apply-step">
+            <div class="step-num">3️⃣</div>
+            <p>
+              Email your CV to careers@expenzing.com with subject "Trainee
+              Engineer Application"
+            </p>
+          </div>
+          <div class="apply-step">
+            <div class="step-num">4️⃣</div>
+            <p>
+              Connect with Expenzing employees on LinkedIn — mention your
+              projects
+            </p>
+          </div>
+          <div class="apply-step">
+            <div class="step-num">5️⃣</div>
+            <p>Check Glassdoor for latest job postings and interview tips</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK REFERENCE -->
+      <div class="section-header" style="margin-top: 40px">
+        <div class="num">5</div>
+        <div><h2>Week-by-Week Quick Reference</h2></div>
+      </div>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 16px;
+        "
+      >
+        <div
+          style="
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 18px;
+            border: 1px solid #334155;
+          "
+        >
+          <h4 style="color: #4ade80; margin-bottom: 12px">
+            Month 1 — Core Java
+          </h4>
+          <ul class="tasks">
+            <li>
+              <span class="check">📅</span
+              ><span>Week 1: Revise your 4 Beginner projects</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 2: OOP concepts — write 5 new small programs</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 3: Exception handling, Generics practice</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 4: 20 LeetCode Easy in Java</span>
+            </li>
+          </ul>
+        </div>
+        <div
+          style="
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 18px;
+            border: 1px solid #334155;
+          "
+        >
+          <h4 style="color: #60a5fa; margin-bottom: 12px">
+            Month 2 — Collections + Streams
+          </h4>
+          <ul class="tasks">
+            <li>
+              <span class="check">📅</span
+              ><span>Week 1–2: Study all 4 Intermediate projects</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 3: Stream API practice (15 operations)</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 4: Collection interview Q&A flashcards</span>
+            </li>
+          </ul>
+        </div>
+        <div
+          style="
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 18px;
+            border: 1px solid #334155;
+          "
+        >
+          <h4 style="color: #c4b5fd; margin-bottom: 12px">
+            Month 3 — Advanced + Patterns
+          </h4>
+          <ul class="tasks">
+            <li>
+              <span class="check">📅</span
+              ><span>Week 1: Study all 4 Advanced projects</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 2: Multithreading basics</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 3: SOLID Principles deep-dive</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 4: 30 LeetCode Medium in Java</span>
+            </li>
+          </ul>
+        </div>
+        <div
+          style="
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 18px;
+            border: 1px solid #334155;
+          "
+        >
+          <h4 style="color: #fcd34d; margin-bottom: 12px">
+            Month 4 — Database + Spring Boot
+          </h4>
+          <ul class="tasks">
+            <li>
+              <span class="check">📅</span
+              ><span>Week 1–2: 30 SQL queries on HackerRank</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 3: Build Spring Boot REST API</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 4: Connect Spring Boot + MySQL + Hibernate</span>
+            </li>
+          </ul>
+        </div>
+        <div
+          style="
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 18px;
+            border: 1px solid #334155;
+          "
+        >
+          <h4 style="color: #5eead4; margin-bottom: 12px">
+            Month 5 — Tools + Domain
+          </h4>
+          <ul class="tasks">
+            <li>
+              <span class="check">📅</span
+              ><span>Week 1: Learn Git properly — clone, branch, PR</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 2: Push all your projects to GitHub</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 3: Read about AP Automation, Procurement, SaaS</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span
+                >Week 4: Mock interview with a friend — answer all 48 questions
+                above</span
+              >
+            </li>
+          </ul>
+        </div>
+        <div
+          style="
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 18px;
+            border: 1px solid #334155;
+          "
+        >
+          <h4 style="color: #fb923c; margin-bottom: 12px">
+            Month 6 — Apply + Interview
+          </h4>
+          <ul class="tasks">
+            <li>
+              <span class="check">📅</span
+              ><span>Week 1: Polish your CV — include all 9 projects</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 2: Apply on LinkedIn, Naukri, expenzing.com</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 3: Practice explaining your code out loud</span>
+            </li>
+            <li>
+              <span class="check">📅</span
+              ><span>Week 4: Appear for interviews — you're ready!</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- YOUR ADVANTAGE -->
+      <div
+        style="
+          background: linear-gradient(135deg, #1a2e1a, #1e293b);
+          border: 1px solid #166534;
+          border-radius: 14px;
+          padding: 28px;
+          margin-top: 40px;
+        "
+      >
+        <h3 style="color: #4ade80; margin-bottom: 16px">
+          🏆 Your Competitive Advantage Over Other Freshers
+        </h3>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+          "
+        >
+          <div
+            style="
+              background: rgba(34, 197, 94, 0.08);
+              border-radius: 8px;
+              padding: 14px;
+            "
+          >
+            <strong style="color: #86efac; display: block; margin-bottom: 6px"
+              >✅ 9 Production-Quality Projects</strong
+            >
+            <span style="color: #64748b; font-size: 0.84rem"
+              >Most freshers have 0–1 projects. You have 9, across 3 difficulty
+              levels with real design patterns</span
+            >
+          </div>
+          <div
+            style="
+              background: rgba(34, 197, 94, 0.08);
+              border-radius: 8px;
+              padding: 14px;
+            "
+          >
+            <strong style="color: #86efac; display: block; margin-bottom: 6px"
+              >✅ 8+ Collection Types Per Project</strong
+            >
+            <span style="color: #64748b; font-size: 0.84rem"
+              >You can explain WHY you chose HashMap vs TreeMap — most freshers
+              just use ArrayList everywhere</span
+            >
+          </div>
+          <div
+            style="
+              background: rgba(34, 197, 94, 0.08);
+              border-radius: 8px;
+              padding: 14px;
+            "
+          >
+            <strong style="color: #86efac; display: block; margin-bottom: 6px"
+              >✅ Industry Design Patterns</strong
+            >
+            <span style="color: #64748b; font-size: 0.84rem"
+              >Repository, Observer, Strategy patterns — the same ones used in
+              Expenzing's production codebase</span
+            >
+          </div>
+          <div
+            style="
+              background: rgba(34, 197, 94, 0.08);
+              border-radius: 8px;
+              padding: 14px;
+            "
+          >
+            <strong style="color: #86efac; display: block; margin-bottom: 6px"
+              >✅ Real Hospital/Finance Domain</strong
+            >
+            <span style="color: #64748b; font-size: 0.84rem"
+              >Your HMS with billing strategy is directly relevant to
+              Expenzing's healthcare/enterprise clients</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Roadmap prepared based on Expenzing's tech stack (Java, Spring Boot, SQL),
+      Glassdoor reviews, and industry hiring patterns — February 2026<br />
+      <span style="color: #3b82f6">expenzing.com/careers</span> •
+      <span style="color: #3b82f6">linkedin.com/company/expenzing</span>
+    </div>
+  </body>
+</html>
